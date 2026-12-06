@@ -5,7 +5,7 @@ description: Use when the user provides photos of textbook pages, notes, vocabul
 
 # Fotos in Zuno-Lernkarten umwandeln
 
-Verwende die Bildverarbeitung des aktuellen KI-Clients, wenn sie verfügbar ist. Die Fotos werden dabei an den KI-Anbieter des Clients übermittelt. Wenn der Client keine Bilder analysieren kann, erkläre die Einschränkung und bitte um Text oder einen geeigneten Client. Audioerzeugung ist nicht Teil dieses Ablaufs.
+Verwende die Bildverarbeitung des aktuellen KI-Clients, wenn sie verfügbar ist. Die Fotos werden dabei an den KI-Anbieter des Clients übermittelt. Wenn der Client keine Bilder analysieren kann, erkläre die Einschränkung und bitte um Text oder einen geeigneten Client. Die als Vorlage analysierten Fotos werden nicht automatisch als Kartenbilder gespeichert. Wenn der Nutzer sie zusätzlich auf Kartenseiten ablegen möchte, folge nach dem Erstellen der Karten dem Abschnitt „Kartenbilder und Audio“ im Skill `zuno-course-management`. Audioerzeugung ist nicht Teil dieses Fotoimport-Ablaufs.
 
 ## Ablauf
 

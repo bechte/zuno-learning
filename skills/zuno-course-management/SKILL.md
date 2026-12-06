@@ -15,6 +15,15 @@ Nutze die Zuno-MCP-Werkzeuge für Daten und Änderungen. Erfinde keine IDs oder 
 4. Für Kartenlisten `get_cards` mit Pagination verwenden; maximal 50 Karten pro Seite. Bei vollständiger Liste alle Seiten abrufen.
 5. Für das Aktivieren genau die beabsichtigte Hierarchieebene mit dem passenden `set_*_activation` Werkzeug benennen. Der Erfolg der Aktivierung gibt nicht automatisch den neuen Strukturstatus zurück; bei Bedarf Struktur erneut abrufen.
 
+## Kartenbilder und Audio
+
+- Kartenmedien werden auf einer bestehenden Karte und genau einer Seite gespeichert. Ermittle die `card_id` mit `get_cards` und verwende `side: "front"` oder `side: "back"`.
+- Wenn der Nutzer ein Bild oder eine MP3-Datei auf einer Karte speichern möchte, verwende `upload_card_image` beziehungsweise `upload_card_audio`. Die Werkzeuge erwarten den reinen Base64-Dateiinhalt als `data_base64`; wandle eine vom Client nicht lesbare oder nicht in Base64 konvertierbare Datei nicht ersatzweise in einen Dateipfad, Link oder geratenen Inhalt um. Unterstützt werden JPG, PNG oder WebP bis 5 MB und 4096 × 4096 Pixel sowie MP3 bis 10 MB.
+- Ein Upload benötigt die Client-Freigabe **Inhalte verwalten** und Zunos Bearbeitungsrecht für den Kurs. Bei einer Berechtigungsablehnung nicht erneut versuchen.
+- Nach erfolgreichem Upload kann die zurückgegebene MCP-URL zusammen mit dem OAuth-Bearer-Token abgerufen werden. `get_cards` stellt vorhandene Medien über `front_image_url`, `back_image_url`, `front_audio_url` und `back_audio_url` bereit. Verwende diese URLs zum Laden der Medien; sie sind geschützt und können ohne Token oder Zugriff auf die Karte fehlschlagen. Gib den Bearer-Token niemals aus.
+- Ein Foto zur Texterkennung wird nicht automatisch als Kartenbild hochgeladen. Lade es nur dann zusätzlich hoch, wenn der Nutzer es auch als Bild auf einer konkreten Kartenseite verwenden möchte.
+- Es gibt kein MCP-Werkzeug zum direkten Starten von TTS. Eine Text- oder Lesefassungsänderung kann bereits angefordertes TTS nach Zunos normalen Regeln erneuern; das bloße Anlegen einer Karte erzeugt kein TTS. Hochgeladenes Audio bleibt bei späteren Textänderungen maßgeblich.
+
 ## Berechtigungen und Profil
 
 - Zunos Berechtigungen und die globalen MCP-Schalter gelten immer; bei einem Berechtigungsfehler nicht wiederholt versuchen.
