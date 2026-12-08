@@ -21,3 +21,10 @@ Lernen: `get_cards_for_learning` gibt einen einzelnen Lernschwung zurück. Nach 
 Kartenanlage: `create_cards` nimmt maximal 2.000 Karten und verlangt `allow_partial`. Für vollständige Importe verwenden die Skills `allow_partial=false`. Bei Fehlern den ganzen Stapel korrigieren, bevor erneut gesendet wird. Der Server dedupliziert nicht.
 
 Details und Berechtigungen richten sich nach der aktuellen Zuno-MCP-Spezifikation; diese Entwicklungsreferenz wird nicht in die installierte Plugin-Runtime kopiert.
+
+## Quizsektionen und Quizkarten
+
+- Eine Sektion wird mit `create_section` und einem expliziten `section_type` angelegt. Für ein Quiz sind `section_type=quiz` und `quiz_format=multiple_choice_4` erforderlich; der Typ ist danach unveränderlich.
+- Quizkarten gehören immer in eine Quizsektion. Mit `create_card` oder `create_cards` werden die Frage als `front`, optional eine Erklärung als `back`, die vier Antworten als `quiz_choice_1` bis `quiz_choice_4` und die richtige Antwort als `quiz_correct_choice` (1 bis 4) übergeben. Der Kartentyp wird in einer Quizsektion als `quiz` erkannt; bei Bedarf kann `card_type=quiz` explizit mitgegeben werden.
+- `get_course_information` und Kartenlese-Werkzeuge liefern Sektionstyp, Kartentyp und Quizantworten. Beim Lernen liefert `get_cards_for_learning` pro Quizkarte die Labels `Frage` und `Antwort` sowie ausschließlich `front_to_back`; `submit_learning_results` weist die Gegenrichtung zurück.
+- Quizsektionen und Quizkarten verwenden dieselben Zuno-Kursrechte wie normale Kursinhalte. Der verbundene MCP-Client benötigt **Inhalte verwalten** zum Anlegen und Ändern. Die Zuno-Berechtigung zum Verwalten des Kurses wird zusätzlich geprüft.
