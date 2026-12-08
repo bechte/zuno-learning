@@ -3,7 +3,8 @@ name: Package and publish plugin release
 on:
   push:
     tags:
-      - 'v*.*.*'
+      - '*.*.*'
+      - "!*.*.*-rc*"
 
 permissions:
   contents: write
@@ -20,21 +21,20 @@ jobs:
         env:
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
-          if [[ ! "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "Release tags must use vMAJOR.MINOR.PATCH, got: $RELEASE_TAG" >&2
+          if [[ ! "$RELEASE_TAG" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Release tags must use MAJOR.MINOR.PATCH, got: $RELEASE_TAG" >&2
             exit 1
           fi
 
-          RELEASE_VERSION="${RELEASE_TAG#v}"
           PLUGIN_VERSION="$(jq -r '.version // empty' plugin.json)"
           CLAUDE_PLUGIN_VERSION="$(jq -r '.version // empty' .claude-plugin/plugin.json)"
           OPENAI_MARKETPLACE_VERSION="$(jq -r '.plugins[0].version // empty' .agents/plugins/marketplace.json)"
           CLAUDE_MARKETPLACE_VERSION="$(jq -r '.metadata.version // empty' .claude-plugin/marketplace.json)"
 
-          test "$PLUGIN_VERSION" = "$RELEASE_VERSION"
-          test "$CLAUDE_PLUGIN_VERSION" = "$RELEASE_VERSION"
-          test "$OPENAI_MARKETPLACE_VERSION" = "$RELEASE_VERSION"
-          test "$CLAUDE_MARKETPLACE_VERSION" = "$RELEASE_VERSION"
+          test "$PLUGIN_VERSION" = "$RELEASE_TAG"
+          test "$CLAUDE_PLUGIN_VERSION" = "$RELEASE_TAG"
+          test "$OPENAI_MARKETPLACE_VERSION" = "$RELEASE_TAG"
+          test "$CLAUDE_MARKETPLACE_VERSION" = "$RELEASE_TAG"
           jq -e . mcp.json >/dev/null
           jq -e . .mcp.json >/dev/null
           jq -e . .agents/plugins/marketplace.json >/dev/null
